@@ -1,6 +1,6 @@
-fastapi
-uvicorn
-opencv-python
-numpy
-pillow
-python-multipart
+fastapi==0.115.0
+uvicorn[standard]==0.30.6
+opencv-python==4.9.0.80
+numpy==1.26.4
+pillow==10.3.0
+python-multipart==0.0.9

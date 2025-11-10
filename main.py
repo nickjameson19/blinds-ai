@@ -1,12 +1,7 @@
 from fastapi import FastAPI, UploadFile, File
-from fastapi.responses import JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
-import cv2
-import numpy as np
-from PIL import Image
-import io
 
-app = FastAPI()
+app = FastAPI(title="Blinds AI - Minimal")
 
 app.add_middleware(
     CORSMiddleware,
@@ -17,9 +12,11 @@ app.add_middleware(
 
 @app.get("/")
 def root():
-    return {"message": "Blinds AI backend is running"}
+    return {"message": "Blinds AI backend is running (minimal)"}
+
+
 
 @app.post("/auto_fit")
 async def auto_fit(room: UploadFile = File(...), product: UploadFile = File(...)):
-    # Placeholder logic to test server upload
-    return {"ok": True, "message": "Files received", "room": room.filename, "product": product.filename}
+    # Just echo filenames to prove endpoint works
+    return {"ok": True, "room": room.filename, "product": product.filename}
